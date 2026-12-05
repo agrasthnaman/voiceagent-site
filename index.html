@@ -23,7 +23,7 @@
   <div class="h-lead"><p>Tell your Mac what you want. It opens the apps, does the work, <em>checks the result</em>, and asks before anything risky.</p>
     <a class="pill" href="https://github.com/agrasthnaman/voiceagent-site/releases/latest">Get it for macOS ↗</a><a class="pill ghost" href="#loop">Watch it think</a></div>
   <p class="hint mono">move to bend light · click to send a wave</p>
-  <p class="cap mono" style="right:9vw;bottom:14vh">fig. 01 — unit ASTRA-01, mirror alloy</p>
+  <p class="cap mono" style="right:9vw;top:16vh">fig. 01 — ASTRA-01, the face that listens</p>
 </section>
 
 <section id="operator" class="s s-op" data-cam="-1,1,-56,-5,1,-80" data-cam-m="-6,1.5,-52,-6,1.2,-80">
@@ -47,7 +47,7 @@
   <p class="loop-note">Every step is shown and logged. Ask out loud: “what did you just do?”. Anything risky stops and waits for you. Try it.</p>
 </section>
 
-<section id="tiers" class="s s-tiers" data-cam="0,0.7,-148.5,0,0.45,-160" data-cam-m="0,0.7,-145,0,0.45,-160">
+<section id="tiers" class="s s-tiers" data-cam="0,0.8,-135,0,0.6,-160" data-cam-m="0,0.8,-128,0,0.6,-160">
   <div class="orbits" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
   <ol class="tierlist">
     <li class="t1"><b>01</b> Direct control <span>scripting, files, Shortcuts. instant.</span></li>
@@ -56,7 +56,7 @@
     <li class="t4"><b>04</b> Screen clicking <span>last resort. always asks first.</span></li>
   </ol>
   <h2 class="tiers-h">Four orbits.<br>Fastest first.</h2>
-  <p class="cap mono" style="left:50%;transform:translateX(-50%);bottom:8vh">fig. 03 — the face that listens</p>
+  <p class="cap mono" style="left:50%;transform:translateX(-50%);bottom:8vh">fig. 03 — ASTRA-01, full form</p>
 </section>
 
 <section id="safety" class="s s-safe" data-cam="14,5,-196,0,0,-262">
@@ -105,9 +105,9 @@
 import { universe } from './assets/universe.js';
 const q = location.search;
 universe(document.getElementById('space'), { still: q.includes('still'), figures: [
-  { model: 'assets/models/astra-v3.glb', height: 10, pos: [5, -0.2, 0], rotY: -0.95, cyber: true, smooth: true },
+  { model: 'assets/models/astra-head.glb', height: 15.5, pos: [5.3, -6.2, 0], rotY: -0.3, cyber: 'face', smooth: true },
   { model: 'assets/models/male.glb', height: 10.4, pos: [-6, 0.4, -80], rotY: 0.4, mirror: true, cyber: true, smooth: true },
-  { model: 'assets/models/astra-v3.glb', height: 10, pos: [0, -3.9, -160], rotY: -0.55, cyber: true, smooth: true },
-], ring: { from: 0, count: 8, radius: 8, scale: .55, center: [0, 0.5, -282], tilt: 0.18 } }).then(u => { window.U = u; document.body.classList.add('space-on'); const L = q.match(/lens=([\d.]+),([\d.]+)/); if (L) u.lensAt(+L[1], +L[2]); const S = q.match(/shock=([\d.]+),([\d.]+),([\d.]+)/); if (S) u.shock(+S[1], +S[2], +S[3]); }).catch(e => { console.error(e); document.body.classList.add('space-off'); });
+  { model: 'assets/models/astra-body.glb', height: 10, pos: [0, -0.3, -160], rotY: -0.25, cyber: true, smooth: true },
+], ring: { from: 2, count: 8, radius: 8, scale: .55, center: [0, 0.5, -282], tilt: 0.18 } }).then(u => { window.U = u; document.body.classList.add('space-on'); const L = q.match(/lens=([\d.]+),([\d.]+)/); if (L) u.lensAt(+L[1], +L[2]); const S = q.match(/shock=([\d.]+),([\d.]+),([\d.]+)/); if (S) u.shock(+S[1], +S[2], +S[3]); }).catch(e => { console.error(e); document.body.classList.add('space-off'); });
 </script>
 </body></html>

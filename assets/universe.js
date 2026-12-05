@@ -27,7 +27,25 @@ function chrome(U, normalMap) {
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
     sh.fragmentShader = 'uniform float uT; uniform float uCy; uniform float uH; varying vec3 vObj;\nfloat ring(float y,float c,float w){return 1.-smoothstep(w*.35,w,abs(y-c));}\n' + sh.fragmentShader.replace('#include <dithering_fragment>', `#include <dithering_fragment>
-      if (uCy > 0.) {
+      if (uCy > 1.5) {
+        vec3 o = vObj / uH; float w = .0028; float s = 0.; vec3 c = gl_FragColor.rgb;
+        float fr = step(-.06, o.z);
+        s = max(s, 1. - smoothstep(w * .3, w, abs(o.y - .45 * o.z - .757)));                       // skull cap
+        s = max(s, (1. - smoothstep(w * .3, w, abs(abs(o.x) - .192))) * step(.5, o.y) * step(o.y, .80) * fr * step(.02, o.z));  // face plate edges
+        s = max(s, (1. - smoothstep(w * .3, w, abs(o.y + .2 * o.z - .5))) * step(-.02, o.z) * step(abs(o.x), .2));             // jaw line
+        s = max(s, 1. - smoothstep(w * .3, w, abs(o.y - .31))); s = max(s, 1. - smoothstep(w * .3, w, abs(o.y - .345)));     // neck rings
+        s = max(s, (1. - smoothstep(w * .3, w, abs(o.y - .20))) * step(abs(o.x), .17));
+        float ear = abs(length(vec2(o.y - .60, o.z + .03)) - .045); s = max(s, (1. - smoothstep(w * .3, w, ear)) * step(.24, abs(o.x)));
+        s = max(s, (1. - smoothstep(.001, .0028, abs(o.x))) * step(o.y, .2) * step(.08, o.z));                               // sternum line
+        c = mix(c, c * .05, s);
+        c += vec3(.8, .9, 1.) * s * pow(.5 + .5 * sin(o.y * 22. - uT * 1.6), 16.) * 1.6;
+        vec2 e = vec2(abs(o.x) - .096, o.y - .649); float r = length(e); float front = step(.19, o.z);
+        float iris = (1. - smoothstep(.0115, .0135, r)) * front, pupil = 1. - smoothstep(.004, .0055, r);
+        float ringI = (1. - smoothstep(.0015, .003, abs(r - .0098))) * front;
+        c = mix(c, vec3(.02), iris * .85);
+        c += vec3(.55, .78, 1.) * (ringI * 1.5 + iris * (1. - pupil) * .35 * (.75 + .25 * sin(uT * 2.))) ;
+        gl_FragColor.rgb = c;
+      } else if (uCy > 0.) {
         vec3 o = vObj / uH; float w = .0055; float s = 0.;
         s = max(s, ring(o.y, .735, w)); s = max(s, ring(o.y, .47, w)); s = max(s, ring(o.y, .33, w)); s = max(s, ring(o.y, .19, w));
         s = max(s, ring(o.y, .03, w)); s = max(s, ring(o.y, -.36, w)); s = max(s, ring(o.y, -.53, w)); s = max(s, ring(o.y, -.80, w));
@@ -124,7 +142,7 @@ export async function universe(canvas, opts = {}) {
     const g = await loader.loadAsync(f.model); let mesh; g.scene.traverse(o => { if (o.isMesh && !mesh) mesh = o; });
     const geo = mesh.geometry; if (f.smooth) geo.computeVertexNormals(); geo.computeBoundingBox(); geo.center();
     const sz = new THREE.Vector3(); geo.boundingBox.getSize(sz); const k = f.height / sz.y; geo.scale(k, k, k);
-    const Uf = { uT: { value: 0 }, uDrop: { value: new THREE.Vector3(0, 0, 999) }, uDT: { value: 99 }, uCy: { value: f.cyber ? 1 : 0 }, uH: { value: f.height / 2 } };
+    const Uf = { uT: { value: 0 }, uDrop: { value: new THREE.Vector3(0, 0, 999) }, uDT: { value: 99 }, uCy: { value: f.cyber === 'face' ? 2 : f.cyber ? 1 : 0 }, uH: { value: f.height / 2 } };
     const nm = f.normal ? await new THREE.TextureLoader().loadAsync(f.normal).then(t => (t.flipY = false, t)) : null;
     const m = new THREE.Mesh(geo, chrome(Uf, nm)); m.position.set(...f.pos); m.rotation.y = f.rotY || 0;
     m.userData = { U: Uf, base: [...f.pos], rotY: f.rotY || 0, spin: f.spin || 0, phase: Math.random() * 6 };
