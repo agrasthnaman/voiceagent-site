@@ -32,9 +32,6 @@ function chrome(U, normalMap, rough) {
         s = max(s, 1. - smoothstep(w * .3, w, abs(o.y - .45 * o.z - .757)));                       // skull cap
         float ear = abs(length(vec2(o.y - .60, o.z + .03)) - .04); s = max(s, (1. - smoothstep(w * .3, w, ear)) * step(.24, abs(o.x)));
         s = max(s, (1. - smoothstep(w * .3, w, abs(o.y - .31))) * .8);
-        vec3 vd = normalize(vViewPosition); float ndv = clamp(dot(normal, vd), 0., 1.);
-        c = mix(c, c * .75 + vec3(.12, .125, .14), .26);                                             // satin pearl, softer blacks
-        c += vec3(.78, .86, 1.) * pow(1. - ndv, 3.) * .5;                                          // soft rim light
         c = mix(c, c * .35, s * .8);
         c += vec3(.85, .92, 1.) * s * (1. - smoothstep(0., .07, abs(o.y - mix(1.1, .1, uBoot)))) * 1.5;
         c += vec3(.85, .92, 1.) * s * pow(.5 + .5 * sin(o.y * 18. - uT * 1.2), 18.) * .9;
