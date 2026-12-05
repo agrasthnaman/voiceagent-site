@@ -29,7 +29,7 @@ export async function mountHead(canvas, opts = {}) {
   const camera = new THREE.PerspectiveCamera(opts.fov || 26, 1, 0.1, 200);
   const gltf = await new GLTFLoader().loadAsync(opts.model);
   let mesh = null; gltf.scene.traverse(o => { if (o.isMesh && !mesh) mesh = o; });
-  const geo = mesh.geometry; geo.computeBoundingBox(); geo.center();
+  const geo = mesh.geometry; if (opts.smooth || !geo.attributes.normal) geo.computeVertexNormals(); geo.computeBoundingBox(); geo.center();
   const size = new THREE.Vector3(); geo.boundingBox.getSize(size);
   const scale = 10 / size.y; geo.scale(scale, scale, scale);
   geo.computeBoundingSphere();

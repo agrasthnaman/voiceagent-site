@@ -2,114 +2,112 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VoiceAgent: say it, it's done</title>
-<meta name="description" content="A voice-first agent that operates your Mac, checks its own work, and asks before anything risky. Local-first.">
-<meta name="theme-color" content="#030304"><link rel="icon" href="assets/favicon.png">
+<meta name="description" content="A voice-first agent that operates your Mac, checks its own work, and asks before anything risky.">
+<meta name="theme-color" content="#000"><link rel="icon" href="assets/favicon.png">
 <meta property="og:title" content="VoiceAgent"><meta property="og:description" content="Say it. It's done. A voice-first agent for your Mac.">
 <link rel="stylesheet" href="style.css">
 </head><body>
-<canvas id="bg" aria-hidden="true"></canvas><div class="veil"></div><div class="grain"></div>
+<canvas id="space" aria-hidden="true"></canvas>
+<div class="nospace" aria-hidden="true"></div>
 
-<nav class="top"><div class="in"><img src="assets/icon.png" alt=""><b>VoiceAgent</b>
-<a class="hide-s" href="#why">Why</a><a class="hide-s" href="#how">How</a><a class="hide-s" href="#tiers">Tiers</a><a class="hide-s" href="#safety">Safety</a><a class="hide-s" href="#phone">Phone</a>
-<a class="btn sm solid" href="https://github.com/agrasthnaman/voiceagent-site/releases/latest">Download</a></div></nav>
+<a class="mark" href="#top"><img src="assets/icon.png" alt="">VOICE<br>AGENT</a>
+<nav class="rail" aria-label="Sections"><a href="#top">00 Signal</a><a href="#operator">01 Operator</a><a href="#loop">02 Loop</a><a href="#tiers">03 Orbits</a><a href="#safety">04 Safety</a><a href="#phone">05 Remote</a><a href="#faq">06 Log</a></nav>
+<a class="dl" href="https://github.com/agrasthnaman/voiceagent-site/releases/latest">Download<br><small>macOS · free</small></a>
+<div class="coords mono" aria-hidden="true"><span id="cz">Z −000.0</span><span>RA 05h35m · DEC −05°23′</span></div>
 
-<header class="hero">
- <div class="mega" aria-hidden="true"><span class="chrome">SAY IT.</span><span class="out">IT'S DONE.</span></div>
- <canvas id="head" role="img" aria-label="A liquid chrome human head that turns to follow your pointer. Click it to send a ripple across the metal."></canvas>
- <div class="hud" aria-hidden="true"><div class="scan"></div>
-  <div class="t" style="top:44%;left:calc(50% - 330px)">Subject / Agent-01</div>
-  <div class="t" style="top:50%;left:calc(50% + 200px)">Verify <b>● on</b></div>
-  <div class="t" style="top:64%;left:calc(50% - 360px)">Risk gate <b>● armed</b></div>
-  <div class="t" style="top:60%;left:calc(50% + 240px)">Local-first</div></div>
- <div class="wrap herobar">
-  <div><span class="tag mono"><i></i> Agent online · macOS</span>
-   <h1 class="sr">Say it. It's done.</h1>
-   <p class="lead">VoiceAgent runs your Mac. It opens the apps, does the work, checks the result, and asks before anything risky. Not a chatbot. An operator.</p></div>
-  <div class="cta"><a class="btn solid" href="https://github.com/agrasthnaman/voiceagent-site/releases/latest">Download for Mac</a><a class="btn" href="#how">Watch it work</a>
-   <p class="mono" style="width:100%;margin:6px 0 0">macOS 13+ · Apple Silicon · Developer ID signed · click the head</p></div>
- </div>
-<div class="drips" aria-hidden="true"><svg viewBox="0 0 1200 150" preserveAspectRatio="none"><defs>
- <linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14151a"/><stop offset=".55" stop-color="#cfd4de"/><stop offset=".7" stop-color="#3b3f48"/><stop offset="1" stop-color="#f4f6fa"/></linearGradient></defs>
- <path fill="#030304" d="M0 150V60 C120 50 160 70 240 62 S 360 40 470 60 S 640 76 740 58 S 930 44 1040 64 S 1150 70 1200 58 V150Z"/>
- <g fill="url(#dg)">
-  <path class="d" style="animation-delay:0s" d="M167 56 L167.5 96 C160 101 161 116 170 117 C179 116 180 101 172.5 96 L173 56Z"/>
-  <path class="d" style="animation-delay:2.1s" d="M297 56 L297.5 74 C290 79 291 94 300 95 C309 94 310 79 302.5 74 L303 56Z"/>
-  <path class="d" style="animation-delay:1.3s" d="M417 56 L417.5 114 C410 119 411 134 420 135 C429 134 430 119 422.5 114 L423 56Z"/>
-  <path class="d" style="animation-delay:3.1s" d="M557 56 L557.5 82 C550 87 551 102 560 103 C569 102 570 87 562.5 82 L563 56Z"/>
-  <path class="d" style="animation-delay:2.6s" d="M687 56 L687.5 78 C680 83 681 98 690 99 C699 98 700 83 692.5 78 L693 56Z"/>
-  <path class="d" style="animation-delay:0.4s" d="M797 56 L797.5 102 C790 107 791 122 800 123 C809 122 810 107 802.5 102 L803 56Z"/>
-  <path class="d" style="animation-delay:0.7s" d="M897 56 L897.5 106 C890 111 891 126 900 127 C909 126 910 111 902.5 106 L903 56Z"/>
-  <path class="d" style="animation-delay:3.8s" d="M1007 56 L1007.5 76 C1000 81 1001 96 1010 97 C1019 96 1020 81 1012.5 76 L1013 56Z"/>
-  <path class="d" style="animation-delay:3.4s" d="M1087 56 L1087.5 86 C1080 91 1081 106 1090 107 C1099 106 1100 91 1092.5 86 L1093 56Z"/>
-  </g></svg></div>
-<div class="ticker mono" aria-hidden="true"><div><span>plan</span><span>act</span><span>verify</span><span>approve</span><span>undo</span><span>stop</span><span>plan</span><span>act</span><span>verify</span><span>approve</span><span>undo</span><span>stop</span><span>plan</span><span>act</span><span>verify</span><span>approve</span><span>undo</span><span>stop</span><span>plan</span><span>act</span><span>verify</span><span>approve</span><span>undo</span><span>stop</span></div></div>
-</header>
+<main>
+<section id="top" class="s s-hero" data-cam="0,0.8,24,3,0.6,0" data-cam-m="4.6,1.5,33,4.8,1.2,0">
+  <h1 class="h-say"><span>SAY</span><span class="h-it">IT.</span></h1>
+  <p class="h-done" aria-hidden="true">IT'S DONE</p>
+  <p class="v-label mono">transmission 01 / an agent that runs your Mac</p>
+  <div class="h-lead"><p>Tell your Mac what you want. It opens the apps, does the work, <em>checks the result</em>, and asks before anything risky.</p>
+    <a class="pill" href="https://github.com/agrasthnaman/voiceagent-site/releases/latest">Get it for macOS ↗</a><a class="pill ghost" href="#loop">Watch it think</a></div>
+  <p class="hint mono">move to bend light · click to send a wave</p>
+  <p class="cap mono" style="right:9vw;bottom:14vh">fig. 01 — the woman, in mirror metal</p>
+</section>
 
-<section id="why"><div class="wrap reveal">
- <div class="sec"><span class="n">01</span><span class="bar"></span><span class="mono">Not another assistant</span></div>
- <h2 class="chrome">Assistants answer.<br>This one operates.</h2>
- <p class="sub">Timers and music are solved. The hard part is a goal like “build a budget from this CSV in Numbers”: many steps, several apps, and a result you can trust.</p>
- <div class="grid g2">
-  <div class="glass cmp"><span class="mono">The usual</span><h3 style="margin-top:8px">Answers a question</h3><ul><li>Forgets context between requests</li><li>Breaks outside fixed commands</li><li>Sends your audio to the cloud</li><li>Fails silently, claims success</li></ul></div>
-  <div class="glass cmp ok"><span class="mono">VoiceAgent</span><h3 style="margin-top:8px">Finishes the task</h3><ul><li>Plans, acts, then reads the result back to verify</li><li>Picks the best method per app and remembers what worked</li><li>Reasoning only leaves your Mac when needed, and a log shows what</li><li>Shows every step; stops at one word</li></ul></div>
- </div>
-</div></section>
+<section id="operator" class="s s-op" data-cam="-1,1,-56,-5,1,-80" data-cam-m="-6,1.5,-52,-6,1.2,-80">
+  <p class="big-num" aria-hidden="true">01</p>
+  <h2 class="op-h">Assistants<br><span class="strike">answer.</span><br><b>This one<br>operates.</b></h2>
+  <ul class="scatter">
+    <li style="top:22%;right:8%">plans a task across apps</li>
+    <li style="top:38%;right:20%">reads the result back to verify</li>
+    <li style="top:55%;right:6%">remembers what worked, per app</li>
+    <li style="top:70%;right:24%">stops at one word</li>
+  </ul>
+  <p class="op-small">Timers and music are solved. The hard part is “build a budget from this CSV in Numbers”: many steps, several apps, a result you can trust.</p>
+  <p class="cap mono" style="left:44vw;bottom:10vh">fig. 02 — the man, and his reflection</p>
+</section>
 
-<section id="how"><div class="wrap two">
- <div class="reveal"><div class="sec"><span class="n">02</span><span class="bar"></span><span class="mono">Watch it work</span></div><h2 class="chrome">Plan. Act. Verify.</h2>
-  <p class="sub">Every step is logged on screen and available by voice: “what did you just do?” Risky actions stop and wait for you. Try the approval on the right.</p>
-  <p><button class="btn" id="replay">↻ Replay</button></p></div>
- <div class="glass console reveal" aria-live="polite"><div class="bar"><i></i><i></i><i></i></div><div id="con"></div>
-  <div class="appr" id="appr"><b>APPROVAL NEEDED</b><div>applescript · Mail · send message “Q4 expense report”</div><div class="row"><button class="btn sm solid" id="ap-y">Approve</button><button class="btn sm" id="ap-n">Refuse</button></div></div></div>
-</div></section>
+<section id="loop" class="s s-loop" data-cam="4,0,-100,8,0,-130">
+  <h2 class="loop-h"><span>PLAN</span><span>ACT</span><span>VERIFY</span></h2>
+  <div class="console" aria-live="polite"><div class="c-top mono"><i></i><i></i><i></i> agent.log</div><div id="con"></div>
+    <div class="appr" id="appr"><b class="mono">approval needed</b><div>Mail · send “Q4 expense report” to Finance</div><div class="row"><button class="pill" id="ap-y">Approve</button><button class="pill ghost" id="ap-n">Refuse</button></div></div>
+    <button class="replay mono" id="replay">↻ replay</button></div>
+  <p class="loop-note">Every step is shown and logged. Ask out loud: “what did you just do?”. Anything risky stops and waits for you. Try it.</p>
+</section>
 
-<section id="tiers"><div class="wrap">
- <div class="reveal"><div class="sec"><span class="n">03</span><span class="bar"></span><span class="mono">Best method per app</span></div><h2 class="chrome">Four tiers, fastest first.</h2>
- <p class="sub">The agent tries the most reliable route for each step and falls back only when it must. Per-app playbooks remember what worked.</p></div>
- <div class="tiers" id="tierlist">
-  <div class="glass tier"><div class="fill"></div><div class="n">1</div><div><h3>Direct control</h3><small>Scripting, files, Shortcuts. Instant, parallel, most reliable.</small></div><div class="led"></div></div>
-  <div class="glass tier"><div class="fill"></div><div class="n">2</div><div><h3>Background browser</h3><small>A separate invisible browser for web tasks. Your windows stay yours.</small></div><div class="led"></div></div>
-  <div class="glass tier"><div class="fill"></div><div class="n">3</div><div><h3>Accessibility</h3><small>Presses buttons in native apps without grabbing your mouse or focus.</small></div><div class="led"></div></div>
-  <div class="glass tier"><div class="fill"></div><div class="n">4</div><div><h3>Screen clicking</h3><small>Last resort. Always asks first.</small></div><div class="led"></div></div>
- </div>
-</div></section>
+<section id="tiers" class="s s-tiers" data-cam="0,0.4,-147,0,0.4,-160" data-cam-m="0,0.4,-143,0,0.4,-160">
+  <div class="orbits" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
+  <ol class="tierlist">
+    <li class="t1"><b>01</b> Direct control <span>scripting, files, Shortcuts. instant.</span></li>
+    <li class="t2"><b>02</b> Background browser <span>a separate, invisible browser. your windows stay yours.</span></li>
+    <li class="t3"><b>03</b> Accessibility <span>presses buttons without taking your mouse.</span></li>
+    <li class="t4"><b>04</b> Screen clicking <span>last resort. always asks first.</span></li>
+  </ol>
+  <h2 class="tiers-h">Four orbits.<br>Fastest first.</h2>
+  <p class="cap mono" style="left:50%;transform:translateX(-50%);bottom:8vh">fig. 03 — a real scanned head, in chrome</p>
+</section>
 
-<section id="safety"><div class="wrap">
- <div class="reveal"><div class="sec"><span class="n">04</span><span class="bar"></span><span class="mono">Built to be trusted</span></div><h2 class="chrome">It asks. It logs. It stops.</h2></div>
- <div class="grid g3">
-  <div class="glass reveal"><h3>Approvals</h3><p>Send, delete, spend, change settings: it waits for a click on your Mac or phone. No answer in two minutes means no.</p></div>
-  <div class="glass reveal"><h3>One-word stop</h3><p>Say “stop everything” or hit the big button. Every running task halts at once.</p></div>
-  <div class="glass reveal"><h3>Undo</h3><p>File edits are snapshotted first, so you can roll the last one back.</p></div>
-  <div class="glass reveal"><h3>Honest log</h3><p>Every action, with its risk level and result. Ask by voice or open the history.</p></div>
-  <div class="glass reveal"><h3>Cloud ledger</h3><p>See exactly what was sent to a cloud model, and how much. Speech is recognized on-device when your Mac supports it.</p></div>
-  <div class="glass reveal"><h3>Yours to inspect</h3><p>Memory, playbooks and logs are plain files in one folder. Look, edit, delete.</p></div>
- </div>
-</div></section>
+<section id="safety" class="s s-safe" data-cam="14,5,-196,0,0,-262">
+  <h2 class="safe-h">It asks.<br>It logs.<br>It stops.</h2>
+  <svg class="const" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
+    <polyline points="120,140 380,90 560,260 840,170 760,450 430,520 180,400 120,140" />
+    <line x1="560" y1="260" x2="430" y2="520"/><line x1="380" y1="90" x2="180" y2="400"/>
+  </svg>
+  <div class="star" style="left:12%;top:22%"><b>Approvals</b>send, delete, spend: it waits for your click on Mac or phone. two minutes of silence means no.</div>
+  <div class="star" style="left:38%;top:13%"><b>One-word stop</b>“stop everything” halts every task at once.</div>
+  <div class="star" style="left:56%;top:41%"><b>Undo</b>files are snapshotted before every edit.</div>
+  <div class="star" style="left:80%;top:20%"><b>Honest log</b>every action, its risk, its result.</div>
+  <div class="star" style="left:70%;top:52%"><b>Cloud ledger</b>see exactly what went to a model, and when.</div>
+  <div class="star" style="left:41%;top:83%"><b>Plain files</b>memory and logs live in one folder you can read.</div>
+  <div class="star" style="left:16%;top:64%"><b>On-device speech</b>recognized on your Mac when supported.</div>
+</section>
 
-<section id="phone"><div class="wrap two">
- <div class="phone reveal"><div class="screen"><div class="hd"><img src="assets/icon.png" alt=""><b>VoiceAgent</b></div>
-  <div class="mini"><b>✓ Budget from CSV</b>Total 1,690 written and verified.</div>
-  <div class="mini"><b>… Inbox summary</b>Reading Mail in the background</div>
-  <div class="mini red"><b style="color:#ff6b63">APPROVAL NEEDED</b>Send “Q4 expense report” to Finance?<div style="display:flex;gap:8px;margin-top:8px"><span class="btn sm solid" style="padding:5px 12px">Approve</span><span class="btn sm" style="padding:5px 12px">Refuse</span></div></div></div></div>
- <div class="reveal"><div class="sec"><span class="n">05</span><span class="bar"></span><span class="mono">Dashboard</span></div><h2 class="chrome">Your Mac,<br>from your pocket.</h2>
-  <p class="sub">Scan a code, and the same live view opens on your phone: running tasks, approvals, history, memory, and the big Stop button. Local network only unless you choose otherwise, and every call needs a private token.</p>
-  <p class="sub">Give family members their own limited link: shared lists, nothing else, and they can never approve anything.</p></div>
-</div></section>
+<section id="phone" class="s s-phone" data-cam="-1,1.5,-236,-1,0,-268" data-cam-m="0,1,-246,0,0.5,-282">
+  <div class="phone"><div class="screen"><div class="hd"><img src="assets/icon.png" alt=""><b>VoiceAgent</b></div>
+    <div class="mini"><b>✓ Budget from CSV</b>total 1,690 · verified</div>
+    <div class="mini"><b>… Inbox summary</b>reading Mail in the background</div>
+    <div class="mini red"><b>APPROVAL NEEDED</b>send “Q4 expense report” to Finance?<div class="row"><span class="pill">Approve</span><span class="pill ghost">Refuse</span></div></div></div></div>
+  <h2 class="phone-h">Your Mac,<br><i>from orbit.</i></h2>
+  <p class="phone-p">Scan a code and the same live view opens on your phone: tasks, approvals, history, the big Stop. Local network only unless you choose, every call needs a private token. Family get their own limited link: shared lists, never approvals.</p>
+</section>
 
-<section id="faq"><div class="wrap"><div class="reveal"><div class="sec"><span class="n">06</span><span class="bar"></span><span class="mono">Straight answers</span></div><h2 class="chrome">Questions</h2>
- <details><summary>Does my data go to the cloud?</summary><p>Reasoning uses Claude, through your own Claude account or an API key, so the text of a task and what it reads goes there. Nothing else does, and a ledger shows exactly what was sent. Speech is recognized on your Mac when supported.</p></details>
- <details><summary>How reliable is it?</summary><p>Honest answer: computer-control agents still fail on some tasks. That is why it verifies every result, asks before risky steps, and tracks a pass rate per workflow. A workflow counts as supported only at 8 successful runs out of 10.</p></details>
- <details><summary>Which apps work?</summary><p>Mail, Calendar, Finder, Notes, Numbers and Safari are tested. Anything with scripting or accessibility support can work, and the web runs in a background browser.</p></details>
- <details><summary>Is it in the App Store?</summary><p>No. Controlling other apps conflicts with App Store sandboxing, so it is downloaded directly and signed with an Apple Developer ID.</p></details>
- <details><summary>What does it cost?</summary><p>Pricing is not set yet.</p></details>
-</div></div></section>
+<section id="faq" class="s s-faq" data-cam="0,0,-282,0,0,-420">
+  <h2 class="faq-h mono">signal log</h2>
+  <details><summary>Does my data go to the cloud?</summary><p>Reasoning uses Claude, through your own Claude account or an API key, so the text of a task and what it reads goes there. Nothing else does, and a ledger shows exactly what was sent. Speech is recognized on your Mac when supported.</p></details>
+  <details><summary>How reliable is it?</summary><p>Computer-control agents still fail on some tasks. So it verifies every result, asks before risky steps, and tracks a pass rate per workflow. A workflow counts as supported only at 8 successful runs out of 10.</p></details>
+  <details><summary>Which apps work?</summary><p>Mail, Calendar, Finder, Notes, Numbers and Safari are tested. Anything with scripting or accessibility support can work, and the web runs in a background browser.</p></details>
+  <details><summary>Why not the App Store?</summary><p>Controlling other apps conflicts with App Store sandboxing, so it is downloaded directly and signed with an Apple Developer ID.</p></details>
+  <details><summary>What does it cost?</summary><p>Pricing is not set yet.</p></details>
+</section>
 
-<footer><div class="wrap" style="display:flex;gap:20px;flex-wrap:wrap;align-items:center"><p class="mono" style="width:100%;margin:0 0 6px;text-transform:none;letter-spacing:.04em">Head scan: “Infinite, 3D Head Scan” by Lee Perry-Smith, CC BY 3.0 (ir-ltd.net / triplegangers.com), rendered as chrome.</p><img src="assets/icon.png" alt="" width="44" height="44" style="border-radius:11px"><span style="flex:1" class="mono">VoiceAgent · built for macOS</span><a class="btn sm solid" href="https://github.com/agrasthnaman/voiceagent-site/releases/latest">Download</a></div></footer>
-<script src="assets/ripple.js"></script><script src="app.js"></script>
+<footer class="s s-end" data-cam="0,1.5,-330,0,0.5,0">
+  <p class="end-big" aria-hidden="true">VOICEAGENT</p>
+  <a class="pill end-dl" href="https://github.com/agrasthnaman/voiceagent-site/releases/latest">Download for macOS ↗</a>
+  <p class="credits mono">Figures are 3D scans rendered as chrome. Venus de Milo: Scan the World, CC BY-SA 4.0 (Wikimedia Commons). The Age of Bronze, Auguste Rodin: Scan the World, CC0. Head: “Infinite, 3D Head Scan” by Lee Perry-Smith, CC BY 3.0.</p>
+</footer>
+</main>
+
+<script src="app.js"></script>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
 <script type="module">
-import { mountHead } from './assets/head.js';
-const c=document.getElementById('head');
-mountHead(c,{model:'assets/models/man.glb',normal:'assets/models/man-normal.jpg',baseY:-.25,baseX:-.06,dist:25,camY:-0.6,maxDpr:1.75,still:location.search.includes('still')}).then(()=>c.classList.add('on')).catch(e=>console.error(e));
+import { universe } from './assets/universe.js';
+const q = location.search;
+universe(document.getElementById('space'), { still: q.includes('still'), figures: [
+  { model: 'assets/models/venus.glb', smooth: true, height: 10, pos: [5, -0.3, 0], rotY: -0.25 },
+  { model: 'assets/models/rodin.glb', smooth: true, height: 9, pos: [-6, 0.6, -80], rotY: 0.35, mirror: true },
+  { model: 'assets/models/man.glb', normal: 'assets/models/man-normal.jpg', height: 4.2, pos: [0, 0.2, -160], rotY: -0.2 },
+], ring: { from: 0, count: 8, radius: 8, scale: .55, center: [0, 0.5, -282], tilt: 0.18 } }).then(u => { window.U = u; document.body.classList.add('space-on'); const L = q.match(/lens=([\d.]+),([\d.]+)/); if (L) u.lensAt(+L[1], +L[2]); const S = q.match(/shock=([\d.]+),([\d.]+),([\d.]+)/); if (S) u.shock(+S[1], +S[2], +S[3]); }).catch(e => { console.error(e); document.body.classList.add('space-off'); });
 </script>
 </body></html>
