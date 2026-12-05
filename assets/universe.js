@@ -26,14 +26,28 @@ function chrome(U, normalMap) {
   if (normalMap) { mat.normalMap = normalMap; mat.normalScale.set(.35, -.35); }
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
-    sh.vertexShader = 'uniform float uT; uniform vec3 uDrop; uniform float uDT;\n' + sh.vertexShader
+    sh.fragmentShader = 'uniform float uT; uniform float uCy; uniform float uH; varying vec3 vObj;\nfloat ring(float y,float c,float w){return 1.-smoothstep(w*.35,w,abs(y-c));}\n' + sh.fragmentShader.replace('#include <dithering_fragment>', `#include <dithering_fragment>
+      if (uCy > 0.) {
+        vec3 o = vObj / uH; float w = .0055; float s = 0.;
+        s = max(s, ring(o.y, .735, w)); s = max(s, ring(o.y, .47, w)); s = max(s, ring(o.y, .33, w)); s = max(s, ring(o.y, .19, w));
+        s = max(s, ring(o.y, .03, w)); s = max(s, ring(o.y, -.36, w)); s = max(s, ring(o.y, -.53, w)); s = max(s, ring(o.y, -.80, w));
+        s = max(s, (1. - smoothstep(.0015, .0045, abs(o.x))) * step(-.02, o.y) * step(o.y, .72));
+        float vis = (1. - smoothstep(.010, .019, abs(o.y - .868))) * step(0.02, o.z) * (1. - smoothstep(.07, .10, abs(o.x)));
+        vec3 c = gl_FragColor.rgb;
+        c = mix(c, c * .06, s);
+        c = mix(c, vec3(.01) + c * .22, vis);
+        c += vec3(.85, .92, 1.) * vis * pow(.5 + .5 * sin(o.x * 70. - uT * 2.5), 10.) * .9;
+        c += vec3(.85, .9, 1.) * s * pow(.5 + .5 * sin(o.y * 9. - uT * 1.4), 14.) * 1.4;
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, c, uCy);
+      }`);
+    sh.vertexShader = 'uniform float uT; uniform vec3 uDrop; uniform float uDT; varying vec3 vObj;\n' + sh.vertexShader
       .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
         float lq = sin(position.y*1.1+uT*.7)*sin(position.x*1.3-uT*.5)*.025;
         vec3 dv = position-uDrop; float dr=length(dv);
         float ph = dr*6.-uDT*9.; float en = exp(-dr*.5)*exp(-uDT*1.1)*step(0.,uDT)*smoothstep(0.,1.,uDT*20.);
         float rp = sin(ph)*en*.08; float drp = cos(ph)*en*.08*6.;
         objectNormal = normalize(objectNormal - normalize(dv+1e-4)*drp*.6);`)
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\n        transformed += normal*(lq+rp);');
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n        vObj = position; transformed += normal*(lq+rp);');
   };
   return mat;
 }
@@ -110,7 +124,7 @@ export async function universe(canvas, opts = {}) {
     const g = await loader.loadAsync(f.model); let mesh; g.scene.traverse(o => { if (o.isMesh && !mesh) mesh = o; });
     const geo = mesh.geometry; if (f.smooth) geo.computeVertexNormals(); geo.computeBoundingBox(); geo.center();
     const sz = new THREE.Vector3(); geo.boundingBox.getSize(sz); const k = f.height / sz.y; geo.scale(k, k, k);
-    const Uf = { uT: { value: 0 }, uDrop: { value: new THREE.Vector3(0, 0, 999) }, uDT: { value: 99 } };
+    const Uf = { uT: { value: 0 }, uDrop: { value: new THREE.Vector3(0, 0, 999) }, uDT: { value: 99 }, uCy: { value: f.cyber ? 1 : 0 }, uH: { value: f.height / 2 } };
     const nm = f.normal ? await new THREE.TextureLoader().loadAsync(f.normal).then(t => (t.flipY = false, t)) : null;
     const m = new THREE.Mesh(geo, chrome(Uf, nm)); m.position.set(...f.pos); m.rotation.y = f.rotY || 0;
     m.userData = { U: Uf, base: [...f.pos], rotY: f.rotY || 0, spin: f.spin || 0, phase: Math.random() * 6 };
