@@ -13,24 +13,21 @@
 <a class="hide-s" href="#why">Why</a><a class="hide-s" href="#how">How</a><a class="hide-s" href="#tiers">Tiers</a><a class="hide-s" href="#safety">Safety</a><a class="hide-s" href="#phone">Phone</a>
 <a class="btn sm solid" href="https://github.com/agrasthnaman/voiceagent-site/releases/latest">Download</a></div></nav>
 
-<header class="hero"><div class="wrap">
- <div>
-  <span class="tag mono"><i></i> Agent online · macOS</span>
-  <h1><span class="l1 chrome">Say it.</span><span class="l2 chrome">It's done.</span></h1>
-  <p class="lead">VoiceAgent runs your Mac. It opens the apps, does the work, checks the result, and asks before anything risky. Not a chatbot. An operator.</p>
-  <div class="cta"><a class="btn solid" href="https://github.com/agrasthnaman/voiceagent-site/releases/latest">Download for Mac</a><a class="btn" href="#how">Watch it work</a></div>
-  <p class="mono">macOS 13+ · Apple Silicon · Developer ID signed</p>
+<header class="hero">
+ <div class="mega" aria-hidden="true"><span class="chrome">SAY IT.</span><span class="out">IT'S DONE.</span></div>
+ <canvas id="head" role="img" aria-label="A liquid chrome human head that turns to follow your pointer. Click it to send a ripple across the metal."></canvas>
+ <div class="hud" aria-hidden="true"><div class="scan"></div>
+  <div class="t" style="top:44%;left:calc(50% - 330px)">Subject / Agent-01</div>
+  <div class="t" style="top:50%;left:calc(50% + 200px)">Verify <b>● on</b></div>
+  <div class="t" style="top:64%;left:calc(50% - 360px)">Risk gate <b>● armed</b></div>
+  <div class="t" style="top:60%;left:calc(50% + 240px)">Local-first</div></div>
+ <div class="wrap herobar">
+  <div><span class="tag mono"><i></i> Agent online · macOS</span>
+   <h1 class="sr">Say it. It's done.</h1>
+   <p class="lead">VoiceAgent runs your Mac. It opens the apps, does the work, checks the result, and asks before anything risky. Not a chatbot. An operator.</p></div>
+  <div class="cta"><a class="btn solid" href="https://github.com/agrasthnaman/voiceagent-site/releases/latest">Download for Mac</a><a class="btn" href="#how">Watch it work</a>
+   <p class="mono" style="width:100%;margin:6px 0 0">macOS 13+ · Apple Silicon · Developer ID signed · click the head</p></div>
  </div>
- <div class="stage">
-  <div class="ring"></div>
-  <img id="face" src="assets/hero.jpg" alt="A liquid chrome woman cradling her face in her hands" fetchpriority="high">
-  <div class="hud"><i></i><i></i><i></i><i></i><div class="scan"></div>
-   <div class="t" style="top:9%;left:7%">Subject / Agent-01</div>
-   <div class="t" style="top:30%;right:2%">Verify <b>● on</b></div>
-   <div class="t" style="bottom:22%;left:2%">Risk gate <b>● armed</b></div>
-   <div class="t" style="bottom:12%;right:8%">Local-first</div></div>
- </div>
-</div>
 <div class="drips" aria-hidden="true"><svg viewBox="0 0 1200 150" preserveAspectRatio="none"><defs>
  <linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14151a"/><stop offset=".55" stop-color="#cfd4de"/><stop offset=".7" stop-color="#3b3f48"/><stop offset="1" stop-color="#f4f6fa"/></linearGradient></defs>
  <path fill="#030304" d="M0 150V60 C120 50 160 70 240 62 S 360 40 470 60 S 640 76 740 58 S 930 44 1040 64 S 1150 70 1200 58 V150Z"/>
@@ -107,6 +104,12 @@
  <details><summary>What does it cost?</summary><p>Pricing is not set yet.</p></details>
 </div></div></section>
 
-<footer><div class="wrap" style="display:flex;gap:20px;flex-wrap:wrap;align-items:center"><img src="assets/icon.png" alt="" width="44" height="44" style="border-radius:11px"><span style="flex:1" class="mono">VoiceAgent · built for macOS</span><a class="btn sm solid" href="https://github.com/agrasthnaman/voiceagent-site/releases/latest">Download</a></div></footer>
+<footer><div class="wrap" style="display:flex;gap:20px;flex-wrap:wrap;align-items:center"><p class="mono" style="width:100%;margin:0 0 6px;text-transform:none;letter-spacing:.04em">Head scan: “Infinite, 3D Head Scan” by Lee Perry-Smith, CC BY 3.0 (ir-ltd.net / triplegangers.com), rendered as chrome.</p><img src="assets/icon.png" alt="" width="44" height="44" style="border-radius:11px"><span style="flex:1" class="mono">VoiceAgent · built for macOS</span><a class="btn sm solid" href="https://github.com/agrasthnaman/voiceagent-site/releases/latest">Download</a></div></footer>
 <script src="assets/ripple.js"></script><script src="app.js"></script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+<script type="module">
+import { mountHead } from './assets/head.js';
+const c=document.getElementById('head');
+mountHead(c,{model:'assets/models/man.glb',normal:'assets/models/man-normal.jpg',baseY:-.25,baseX:-.06,dist:25,camY:-0.6,maxDpr:1.75,still:location.search.includes('still')}).then(()=>c.classList.add('on')).catch(e=>console.error(e));
+</script>
 </body></html>

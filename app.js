@@ -3,7 +3,7 @@
   window.RB = RippleBG(document.getElementById('bg'), { scale: innerWidth < 800 ? .4 : .55 });
   if (location.search.includes('demo') && window.RB) [[.3,.4,1.6],[.62,.55,2],[.8,.3,1.4],[.45,.75,1.8]].forEach((d,i)=>setTimeout(()=>window.RB.drop(d[0],d[1],d[2]),100+i*10));
   if (location.search.includes('pump') && window.RB) setTimeout(()=>window.RB.pump(+location.search.match(/pump=(\d+)/)[1]),400);
-  addEventListener('pointermove',e=>{const f=document.getElementById('face');f.style.setProperty('--px',((e.clientX/innerWidth-.5)*-16)+'px');f.style.setProperty('--py',((e.clientY/innerHeight-.5)*-12)+'px')});
+  
   // scroll reveal
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
