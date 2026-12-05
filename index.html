@@ -23,7 +23,7 @@
   <div class="h-lead"><p>Tell your Mac what you want. It opens the apps, does the work, <em>checks the result</em>, and asks before anything risky.</p>
     <a class="pill" href="https://github.com/agrasthnaman/voiceagent-site/releases/latest">Get it for macOS ↗</a><a class="pill ghost" href="#loop">Watch it think</a></div>
   <p class="hint mono">move to bend light · click to send a wave</p>
-  <p class="cap mono" style="right:9vw;bottom:14vh">fig. 01 — the woman, in mirror metal</p>
+  <p class="cap mono" style="right:9vw;bottom:14vh">fig. 01 — Venus Italica, in mirror metal</p>
 </section>
 
 <section id="operator" class="s s-op" data-cam="-1,1,-56,-5,1,-80" data-cam-m="-6,1.5,-52,-6,1.2,-80">
@@ -56,7 +56,7 @@
     <li class="t4"><b>04</b> Screen clicking <span>last resort. always asks first.</span></li>
   </ol>
   <h2 class="tiers-h">Four orbits.<br>Fastest first.</h2>
-  <p class="cap mono" style="left:50%;transform:translateX(-50%);bottom:8vh">fig. 03 — a real scanned head, in chrome</p>
+  <p class="cap mono" style="left:50%;transform:translateX(-50%);bottom:8vh">fig. 03 — her face, scanned to the curl</p>
 </section>
 
 <section id="safety" class="s s-safe" data-cam="14,5,-196,0,0,-262">
@@ -95,7 +95,7 @@
 <footer class="s s-end" data-cam="0,1.5,-330,0,0.5,0">
   <p class="end-big" aria-hidden="true">VOICEAGENT</p>
   <a class="pill end-dl" href="https://github.com/agrasthnaman/voiceagent-site/releases/latest">Download for macOS ↗</a>
-  <p class="credits mono">Figures are 3D scans rendered as chrome. Venus de Milo: Scan the World, CC BY-SA 4.0 (Wikimedia Commons). The Age of Bronze, Auguste Rodin: Scan the World, CC0. Head: “Infinite, 3D Head Scan” by Lee Perry-Smith, CC BY 3.0.</p>
+  <p class="credits mono">Figures are 3D scans of sculptures, rendered as chrome. Venus Italica (after Canova, KAS793) and Venus with the Apple by Bertel Thorvaldsen (1809, KMS6004): Statens Museum for Kunst, public domain. The Age of Bronze by Auguste Rodin: Scan the World, CC0. All via Wikimedia Commons.</p>
 </footer>
 </main>
 
@@ -105,9 +105,10 @@
 import { universe } from './assets/universe.js';
 const q = location.search;
 universe(document.getElementById('space'), { still: q.includes('still'), figures: [
-  { model: 'assets/models/venus.glb', smooth: true, height: 10, pos: [5, -0.3, 0], rotY: -0.25 },
+  { model: 'assets/models/italica.glb', smooth: true, height: 10, pos: [5, -0.3, 0], rotY: -0.15 },
   { model: 'assets/models/rodin.glb', smooth: true, height: 9, pos: [-6, 0.6, -80], rotY: 0.35, mirror: true },
-  { model: 'assets/models/man.glb', normal: 'assets/models/man-normal.jpg', height: 4.2, pos: [0, 0.2, -160], rotY: -0.2 },
-], ring: { from: 0, count: 8, radius: 8, scale: .55, center: [0, 0.5, -282], tilt: 0.18 } }).then(u => { window.U = u; document.body.classList.add('space-on'); const L = q.match(/lens=([\d.]+),([\d.]+)/); if (L) u.lensAt(+L[1], +L[2]); const S = q.match(/shock=([\d.]+),([\d.]+),([\d.]+)/); if (S) u.shock(+S[1], +S[2], +S[3]); }).catch(e => { console.error(e); document.body.classList.add('space-off'); });
+  { model: 'assets/models/italica-head.glb', smooth: true, height: 4.0, pos: [0, 0.3, -160], rotY: -1.0 },
+  { model: 'assets/models/thorvaldsen.glb', smooth: true, height: 9, pos: [6.5, -0.8, -131], rotY: 0.3 },
+], ring: { from: 3, count: 8, radius: 8, scale: .55, center: [0, 0.5, -282], tilt: 0.18 } }).then(u => { window.U = u; document.body.classList.add('space-on'); const L = q.match(/lens=([\d.]+),([\d.]+)/); if (L) u.lensAt(+L[1], +L[2]); const S = q.match(/shock=([\d.]+),([\d.]+),([\d.]+)/); if (S) u.shock(+S[1], +S[2], +S[3]); }).catch(e => { console.error(e); document.body.classList.add('space-off'); });
 </script>
 </body></html>
