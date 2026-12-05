@@ -27,8 +27,8 @@ nav.top a{text-decoration:none;color:var(--mut);font-size:.9rem;font-weight:600}
 h1{margin:22px 0 20px;font-size:clamp(3.4rem,9.2vw,8rem);line-height:.9;letter-spacing:-.05em}
 h1 .l1{display:block;font-weight:200}h1 .l2{display:block;font-weight:800}
 .lead{font-size:1.2rem;color:#c3c8d2;max-width:38ch}.cta{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 18px}
-.stage{position:relative;aspect-ratio:.95;width:100%;max-width:600px;justify-self:end;margin-bottom:20px}
-#face{position:absolute;inset:-4% -8% -8% -8%;width:116%;height:112%;filter:drop-shadow(0 50px 70px rgba(0,0,0,.85))}
+.stage{position:relative;aspect-ratio:.88;width:100%;max-width:600px;justify-self:end;margin-bottom:20px}
+#face{position:absolute;inset:3% 8% 8%;width:84%;height:89%;object-fit:cover;border-radius:26px;border:1px solid var(--hi);box-shadow:0 50px 90px rgba(0,0,0,.85),0 0 80px rgba(255,255,255,.08);transform:translate3d(var(--px,0),var(--py,0),0);transition:transform .2s ease-out}
 .hud{position:absolute;inset:0;pointer-events:none}
 .hud i{position:absolute;width:26px;height:26px;border:1px solid var(--hi)}
 .hud i:nth-child(1){top:2%;left:4%;border-right:0;border-bottom:0}.hud i:nth-child(2){top:2%;right:4%;border-left:0;border-bottom:0}

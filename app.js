@@ -1,7 +1,7 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   FluidBG(document.getElementById('bg'), { scale: innerWidth < 800 ? .35 : .5 });
-  ChromeFace(document.getElementById('face'), { mode: 'hero', steps: 80, maxDpr: innerWidth < 800 ? 1 : 1.5 });
+  addEventListener('pointermove',e=>{const f=document.getElementById('face');f.style.setProperty('--px',((e.clientX/innerWidth-.5)*-16)+'px');f.style.setProperty('--py',((e.clientY/innerHeight-.5)*-12)+'px')});
   // scroll reveal
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
