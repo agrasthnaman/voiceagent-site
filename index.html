@@ -5,7 +5,7 @@
 <meta name="description" content="A voice-first agent that operates your Mac, checks its own work, and asks before anything risky.">
 <meta name="theme-color" content="#000"><link rel="icon" href="assets/favicon.png">
 <meta property="og:title" content="VoiceAgent"><meta property="og:description" content="Say it. It's done. A voice-first agent for your Mac.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=1796498709">
 </head><body>
 <canvas id="space" aria-hidden="true"></canvas>
 <div class="nospace" aria-hidden="true"></div>
@@ -16,12 +16,13 @@
 <div class="coords mono" aria-hidden="true"><span id="cz">Z −000.0</span><span>RA 05h35m · DEC −05°23′</span></div>
 
 <main>
-<section id="top" class="s s-hero" data-cam="0,0.8,24,3,0.6,0" data-cam-m="4.6,1.5,33,4.8,1.2,0">
+<section id="top" class="s s-hero" data-cam="0,0.8,24,3,0.6,0" data-cam-m="6.4,-0.2,27,5.3,-1.9,0">
   <h1 class="h-say"><span>SAY</span><span class="h-it">IT.</span></h1>
   <p class="h-done" aria-hidden="true">IT'S DONE</p>
   <p class="v-label mono">transmission 01 / an agent that runs your Mac</p>
   <div class="h-lead"><p>Tell your Mac what you want. It opens the apps, does the work, <em>checks the result</em>, and asks before anything risky.</p>
-    <a class="pill" href="https://github.com/agrasthnaman/voiceagent-site/releases/latest">Get it for macOS ↗</a><a class="pill ghost" href="#loop">Watch it think</a></div>
+    <a class="pill" href="https://github.com/agrasthnaman/voiceagent-site/releases/latest">Get it for macOS ↗</a><a class="pill ghost" href="#loop">Watch it think</a>
+    <p class="req mono">macOS 13+ · free · runs on your Claude account</p><p class="say mono" aria-live="off"><span class="say-k">try saying</span> “<span id="say"></span><i class="caret"></i>”</p></div>
   <p class="hint mono">move to bend light · click to send a wave</p>
   <p class="cap mono" style="right:9vw;top:16vh">fig. 01 — ASTRA-01, the face that listens</p>
 </section>
@@ -99,13 +100,13 @@
 </footer>
 </main>
 
-<script src="app.js"></script>
+<script src="app.js?v=1796498709"></script>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
 <script type="module">
-import { universe } from './assets/universe.js';
+import { universe } from './assets/universe.js?v=1796498709';
 const q = location.search;
 universe(document.getElementById('space'), { still: q.includes('still'), figures: [
-  { model: 'assets/models/astra-head.glb', height: 15.5, pos: [5.3, -6.2, 0], rotY: -0.3, cyber: 'face', smooth: true },
+  { model: 'assets/models/astra-head.glb', height: 15.5, pos: [5.3, -6.2, 0], rotY: -0.3, cyber: 'face', smooth: true, look: true },
   { model: 'assets/models/male.glb', height: 10.4, pos: [-6, 0.4, -80], rotY: 0.4, mirror: true, cyber: true, smooth: true },
   { model: 'assets/models/astra-body.glb', height: 10, pos: [0, -0.3, -160], rotY: -0.25, cyber: true, smooth: true },
 ], ring: { from: 2, count: 8, radius: 8, scale: .55, center: [0, 0.5, -282], tilt: 0.18 } }).then(u => { window.U = u; document.body.classList.add('space-on'); const L = q.match(/lens=([\d.]+),([\d.]+)/); if (L) u.lensAt(+L[1], +L[2]); const S = q.match(/shock=([\d.]+),([\d.]+),([\d.]+)/); if (S) u.shock(+S[1], +S[2], +S[3]); }).catch(e => { console.error(e); document.body.classList.add('space-off'); });

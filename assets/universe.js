@@ -26,7 +26,7 @@ function chrome(U, normalMap) {
   if (normalMap) { mat.normalMap = normalMap; mat.normalScale.set(.35, -.35); }
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
-    sh.fragmentShader = 'uniform float uT; uniform float uCy; uniform float uH; varying vec3 vObj;\nfloat ring(float y,float c,float w){return 1.-smoothstep(w*.35,w,abs(y-c));}\n' + sh.fragmentShader.replace('#include <dithering_fragment>', `#include <dithering_fragment>
+    sh.fragmentShader = 'uniform float uT; uniform float uCy; uniform float uH; uniform float uBoot; varying vec3 vObj;\nfloat ring(float y,float c,float w){return 1.-smoothstep(w*.35,w,abs(y-c));}\n' + sh.fragmentShader.replace('#include <dithering_fragment>', `#include <dithering_fragment>
       if (uCy > 1.5) {
         vec3 o = vObj / uH; float w = .0028; float s = 0.; vec3 c = gl_FragColor.rgb;
         float fr = step(-.06, o.z);
@@ -38,12 +38,12 @@ function chrome(U, normalMap) {
         float ear = abs(length(vec2(o.y - .60, o.z + .03)) - .045); s = max(s, (1. - smoothstep(w * .3, w, ear)) * step(.24, abs(o.x)));
         s = max(s, (1. - smoothstep(.001, .0028, abs(o.x))) * step(o.y, .2) * step(.08, o.z));                               // sternum line
         c = mix(c, c * .05, s);
-        c += vec3(.8, .9, 1.) * s * pow(.5 + .5 * sin(o.y * 22. - uT * 1.6), 16.) * 1.6;
+        c += vec3(.8, .9, 1.) * s * pow(.5 + .5 * sin(o.y * 22. - uT * 1.6), 16.) * 1.6 + vec3(.8, .9, 1.) * s * (1. - smoothstep(0., .06, abs(o.y - mix(1.1, .1, uBoot)))) * 2.;
         vec2 e = vec2(abs(o.x) - .096, o.y - .649); float r = length(e); float front = step(.19, o.z);
         float iris = (1. - smoothstep(.0115, .0135, r)) * front, pupil = 1. - smoothstep(.004, .0055, r);
         float ringI = (1. - smoothstep(.0015, .003, abs(r - .0098))) * front;
         c = mix(c, vec3(.02), iris * .85);
-        c += vec3(.55, .78, 1.) * (ringI * 1.5 + iris * (1. - pupil) * .35 * (.75 + .25 * sin(uT * 2.))) ;
+        float bt = uBoot * (1. - .5 * step(fract(uBoot * 3.7), .5) * step(uBoot, .6)); c += bt * vec3(.55, .78, 1.) * (ringI * 1.5 + iris * (1. - pupil) * .35 * (.75 + .25 * sin(uT * 2.))) ;
         gl_FragColor.rgb = c;
       } else if (uCy > 0.) {
         vec3 o = vObj / uH; float w = .0055; float s = 0.;
@@ -142,10 +142,10 @@ export async function universe(canvas, opts = {}) {
     const g = await loader.loadAsync(f.model); let mesh; g.scene.traverse(o => { if (o.isMesh && !mesh) mesh = o; });
     const geo = mesh.geometry; if (f.smooth) geo.computeVertexNormals(); geo.computeBoundingBox(); geo.center();
     const sz = new THREE.Vector3(); geo.boundingBox.getSize(sz); const k = f.height / sz.y; geo.scale(k, k, k);
-    const Uf = { uT: { value: 0 }, uDrop: { value: new THREE.Vector3(0, 0, 999) }, uDT: { value: 99 }, uCy: { value: f.cyber === 'face' ? 2 : f.cyber ? 1 : 0 }, uH: { value: f.height / 2 } };
+    const Uf = { uT: { value: 0 }, uDrop: { value: new THREE.Vector3(0, 0, 999) }, uDT: { value: 99 }, uCy: { value: f.cyber === 'face' ? 2 : f.cyber ? 1 : 0 }, uBoot: { value: 0 }, uH: { value: f.height / 2 } };
     const nm = f.normal ? await new THREE.TextureLoader().loadAsync(f.normal).then(t => (t.flipY = false, t)) : null;
     const m = new THREE.Mesh(geo, chrome(Uf, nm)); m.position.set(...f.pos); m.rotation.y = f.rotY || 0;
-    m.userData = { U: Uf, base: [...f.pos], rotY: f.rotY || 0, spin: f.spin || 0, phase: Math.random() * 6 };
+    m.userData = { U: Uf, base: [...f.pos], rotY: f.rotY || 0, spin: f.spin || 0, phase: Math.random() * 6, look: !!f.look };
     scene.add(m); figs.push(m); byIdx[idx] = m;
     if (f.mirror) { const mm = m.material.clone(); mm.side = THREE.DoubleSide; mm.onBeforeCompile = m.material.onBeforeCompile;
       const tw = new THREE.Mesh(geo, mm); tw.scale.y = -1; tw.position.set(f.pos[0], f.pos[1] - f.height - .15, f.pos[2]);
@@ -202,7 +202,7 @@ export async function universe(canvas, opts = {}) {
     mx += (tmx - mx) * (opts.still ? 1 : .08); my += (tmy - my) * (opts.still ? 1 : .08); lens += (lensT - lens) * (opts.still ? 1 : .05);
     camera.position.set(camNow[0] + (mx - .5) * 1.6, camNow[1] + (my - .5) * 1.0, camNow[2]); camera.lookAt(camNow[3], camNow[4], camNow[5]);
     for (const m of figs) { const u = m.userData; u.U.uT.value = t; u.U.uDT.value += dt;
-      m.position.y = u.base[1] + Math.sin(t * .5 + u.phase) * .25 * (u.twin ? -1 : 1); m.rotation.y = u.rotY + Math.sin(t * .18 + u.phase) * .12 + (mx - .5) * .5 + t * u.spin; }
+      m.position.y = u.base[1] + Math.sin(t * .5 + u.phase) * .25 * (u.twin ? -1 : 1); m.rotation.y = u.rotY + Math.sin(t * .18 + u.phase) * .12 + (mx - .5) * (u.look ? .7 : .5) + t * u.spin; if (u.look) { m.rotation.x = (.5 - my) * .16; m.position.y = u.base[1] + Math.sin(t * .5 + u.phase) * .08; } u.U.uBoot.value = opts.still ? 1 : Math.min(1, Math.max(0, (t - .6) / 2.2)); }
     for (const m of figs) m.visible = m.position.distanceTo(camera.position) < 92;
     ring.rotation.y = t * .06; ring.visible = ring.position.distanceTo(camera.position) < 80;
     st.material.uniforms.uT.value = t; U.uT.value = t; if (U.uST.value >= 0) U.uST.value += dt;

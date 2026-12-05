@@ -35,4 +35,15 @@
   new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { play(); ob.disconnect(); } }, { threshold: .3 }).observe(document.getElementById('loop'));
   document.getElementById('replay').onclick = play;
   if (location.search.includes('all')) play();
+  // scroll reveal
+  const still = location.search.includes('still');
+  const rv = document.querySelectorAll('.h-lead, .say, .op-h, .scatter li, .op-small, .loop-h, .console, .loop-note, .tierlist li, .tiers-h, .safe-h, .star, .phone, .phone-h, .phone-p, .faq-h, details, .end-big, .end-dl, .cap');
+  rv.forEach((el, i) => { el.classList.add('rv'); const sib = [...el.parentElement.children].filter(x => x.matches && x.tagName === el.tagName); el.style.setProperty('--d', (Math.max(0, sib.indexOf(el)) * .12) + 's'); });
+  if (still || reduce || !('IntersectionObserver' in window)) rv.forEach(el => el.classList.add('in'));
+  else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -6% 0px' }); rv.forEach(el => io.observe(el)); }
+  // typed voice commands
+  const say = document.getElementById('say'), lines = ['open Numbers and build a budget from this CSV', 'summarise my unread mail from today', 'move every screenshot on my desktop into a folder', 'email the Q4 report to Finance', 'what did you just do?'];
+  if (say) { if (still || reduce) say.textContent = lines[0]; else (async () => { for (let k = 0; ; k = (k + 1) % lines.length) {
+    for (const ch of lines[k]) { say.textContent += ch; await sleep(38 + Math.random() * 40); } await sleep(2200);
+    while (say.textContent) { say.textContent = say.textContent.slice(0, -1); await sleep(14); } await sleep(400); } })(); }
 })();
