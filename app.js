@@ -1,12 +1,12 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  LiquidOrb(document.getElementById('hero-orb'), { res: 300, follow: true });
-  const po = LiquidOrb(document.getElementById('phone-orb'), { res: 64 }); po.set('alert');
+  FluidBG(document.getElementById('bg'), { scale: innerWidth < 800 ? .35 : .5 });
+  ChromeFace(document.getElementById('face'), { mode: 'hero', steps: 80, maxDpr: innerWidth < 800 ? 1 : 1.5 });
   // scroll reveal
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   // cursor-lit plates
-  document.addEventListener('pointermove', e => document.querySelectorAll('.plate').forEach(p => {
+  document.addEventListener('pointermove', e => document.querySelectorAll('.glass').forEach(p => {
     const r = p.getBoundingClientRect(); p.style.setProperty('--mx', (e.clientX - r.left) + 'px'); p.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }), { passive: true });
   // tier stack lights up in sequence
@@ -39,3 +39,5 @@
   new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { play(); ob.disconnect(); } }, { threshold: .3 }).observe(document.getElementById('how'));
   document.getElementById('replay').onclick = play;
 })();
+
+if(location.search.includes('all')){document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));document.querySelectorAll('.tier').forEach(e=>e.classList.add('lit'))}

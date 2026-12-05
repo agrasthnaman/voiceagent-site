@@ -3,79 +3,103 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VoiceAgent: say it, it's done</title>
 <meta name="description" content="A voice-first agent that operates your Mac, checks its own work, and asks before anything risky. Local-first.">
-<meta name="theme-color" content="#07080a"><link rel="icon" href="assets/favicon.png">
+<meta name="theme-color" content="#030304"><link rel="icon" href="assets/favicon.png">
 <meta property="og:title" content="VoiceAgent"><meta property="og:description" content="Say it. It's done. A voice-first agent for your Mac.">
 <link rel="stylesheet" href="style.css">
 </head><body>
-<nav class="top"><div class="wrap"><img src="assets/icon.png" alt=""><b>VoiceAgent</b>
-<a class="hide-s" href="#how">How it works</a><a class="hide-s" href="#tiers">Tiers</a><a class="hide-s" href="#safety">Safety</a><a class="hide-s" href="#phone">Phone</a><a class="btn sm chromebtn" href="https://github.com/agrasthnaman/voiceagent-site/releases/latest">Download</a></div></nav>
+<canvas id="bg" aria-hidden="true"></canvas><div class="veil"></div><div class="grain"></div>
+
+<nav class="top"><div class="in"><img src="assets/icon.png" alt=""><b>VoiceAgent</b>
+<a class="hide-s" href="#why">Why</a><a class="hide-s" href="#how">How</a><a class="hide-s" href="#tiers">Tiers</a><a class="hide-s" href="#safety">Safety</a><a class="hide-s" href="#phone">Phone</a>
+<a class="btn sm solid" href="https://github.com/agrasthnaman/voiceagent-site/releases/latest">Download</a></div></nav>
 
 <header class="hero"><div class="wrap">
  <div>
-  <span class="eyebrow"><i></i> for macOS · local-first</span>
-  <h1><span class="sheen">Say it.</span><br><span class="chrome">It's done.</span></h1>
-  <p class="lead">VoiceAgent opens your apps, does the work, checks the result, and asks before anything risky. Not a chatbot. An operator.</p>
-  <div class="cta"><a class="btn chromebtn" href="https://github.com/agrasthnaman/voiceagent-site/releases/latest">Download for Mac</a><a class="btn" href="#how">See it work</a></div>
-  <p class="fine">macOS 13 or later · Apple Silicon · signed with an Apple Developer ID</p>
+  <span class="tag mono"><i></i> Agent online · macOS</span>
+  <h1><span class="l1 chrome">Say it.</span><span class="l2 chrome">It's done.</span></h1>
+  <p class="lead">VoiceAgent runs your Mac. It opens the apps, does the work, checks the result, and asks before anything risky. Not a chatbot. An operator.</p>
+  <div class="cta"><a class="btn solid" href="https://github.com/agrasthnaman/voiceagent-site/releases/latest">Download for Mac</a><a class="btn" href="#how">Watch it work</a></div>
+  <p class="mono">macOS 13+ · Apple Silicon · Developer ID signed</p>
  </div>
- <canvas id="hero-orb" role="img" aria-label="A drop of liquid chrome that follows your pointer"></canvas>
-</div></header>
+ <div class="stage">
+  <div class="ring"></div>
+  <canvas id="face" role="img" aria-label="A liquid chrome face with closed eyes that turns to follow your pointer"></canvas>
+  <div class="hud"><i></i><i></i><i></i><i></i><div class="scan"></div>
+   <div class="t" style="top:9%;left:7%">Subject / Agent-01</div>
+   <div class="t" style="top:30%;right:2%">Verify <b>● on</b></div>
+   <div class="t" style="bottom:22%;left:2%">Risk gate <b>● armed</b></div>
+   <div class="t" style="bottom:12%;right:8%">Local-first</div></div>
+ </div>
+</div>
+<div class="drips" aria-hidden="true"><svg viewBox="0 0 1200 150" preserveAspectRatio="none"><defs>
+ <linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14151a"/><stop offset=".55" stop-color="#cfd4de"/><stop offset=".7" stop-color="#3b3f48"/><stop offset="1" stop-color="#f4f6fa"/></linearGradient></defs>
+ <path fill="#030304" d="M0 150V60 C120 50 160 70 240 62 S 360 40 470 60 S 640 76 740 58 S 930 44 1040 64 S 1150 70 1200 58 V150Z"/>
+ <g fill="url(#dg)">
+  <path class="d" style="animation-delay:0s" d="M167 56 L167.5 96 C160 101 161 116 170 117 C179 116 180 101 172.5 96 L173 56Z"/>
+  <path class="d" style="animation-delay:2.1s" d="M297 56 L297.5 74 C290 79 291 94 300 95 C309 94 310 79 302.5 74 L303 56Z"/>
+  <path class="d" style="animation-delay:1.3s" d="M417 56 L417.5 114 C410 119 411 134 420 135 C429 134 430 119 422.5 114 L423 56Z"/>
+  <path class="d" style="animation-delay:3.1s" d="M557 56 L557.5 82 C550 87 551 102 560 103 C569 102 570 87 562.5 82 L563 56Z"/>
+  <path class="d" style="animation-delay:2.6s" d="M687 56 L687.5 78 C680 83 681 98 690 99 C699 98 700 83 692.5 78 L693 56Z"/>
+  <path class="d" style="animation-delay:0.4s" d="M797 56 L797.5 102 C790 107 791 122 800 123 C809 122 810 107 802.5 102 L803 56Z"/>
+  <path class="d" style="animation-delay:0.7s" d="M897 56 L897.5 106 C890 111 891 126 900 127 C909 126 910 111 902.5 106 L903 56Z"/>
+  <path class="d" style="animation-delay:3.8s" d="M1007 56 L1007.5 76 C1000 81 1001 96 1010 97 C1019 96 1020 81 1012.5 76 L1013 56Z"/>
+  <path class="d" style="animation-delay:3.4s" d="M1087 56 L1087.5 86 C1080 91 1081 106 1090 107 C1099 106 1100 91 1092.5 86 L1093 56Z"/>
+  </g></svg></div>
+<div class="ticker mono" aria-hidden="true"><div><span>plan</span><span>act</span><span>verify</span><span>approve</span><span>undo</span><span>stop</span><span>plan</span><span>act</span><span>verify</span><span>approve</span><span>undo</span><span>stop</span><span>plan</span><span>act</span><span>verify</span><span>approve</span><span>undo</span><span>stop</span><span>plan</span><span>act</span><span>verify</span><span>approve</span><span>undo</span><span>stop</span></div></div>
+</header>
 
 <section id="why"><div class="wrap reveal">
- <span class="kicker">Not another assistant</span>
+ <div class="sec"><span class="n">01</span><span class="bar"></span><span class="mono">Not another assistant</span></div>
  <h2 class="chrome">Assistants answer.<br>This one operates.</h2>
  <p class="sub">Timers and music are solved. The hard part is a goal like “build a budget from this CSV in Numbers”: many steps, several apps, and a result you can trust.</p>
  <div class="grid g2">
-  <div class="plate cmp"><span class="badge">THE USUAL</span><h3>Answers a question</h3><ul><li>Forgets context between requests</li><li>Breaks outside fixed commands</li><li>Sends your audio to the cloud</li><li>Fails silently, claims success</li></ul></div>
-  <div class="plate cmp ok"><span class="badge">VOICEAGENT</span><h3>Finishes the task</h3><ul><li>Plans, acts, then reads the result back to verify</li><li>Picks the best method per app and remembers what worked</li><li>Reasoning only leaves your Mac when needed, and a log shows what</li><li>Shows every step; stops at one word</li></ul></div>
+  <div class="glass cmp"><span class="mono">The usual</span><h3 style="margin-top:8px">Answers a question</h3><ul><li>Forgets context between requests</li><li>Breaks outside fixed commands</li><li>Sends your audio to the cloud</li><li>Fails silently, claims success</li></ul></div>
+  <div class="glass cmp ok"><span class="mono">VoiceAgent</span><h3 style="margin-top:8px">Finishes the task</h3><ul><li>Plans, acts, then reads the result back to verify</li><li>Picks the best method per app and remembers what worked</li><li>Reasoning only leaves your Mac when needed, and a log shows what</li><li>Shows every step; stops at one word</li></ul></div>
  </div>
 </div></section>
 
-<svg class="wave" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#2a2d34"/><stop offset=".5" stop-color="#e7eaf0"/><stop offset="1" stop-color="#2a2d34"/></linearGradient></defs>
-<path fill="none" stroke="url(#wg)" stroke-width="2"><animate attributeName="d" dur="9s" repeatCount="indefinite" values="M0 40 C200 10 400 70 600 40 S1000 10 1200 40;M0 40 C200 70 400 10 600 40 S1000 70 1200 40;M0 40 C200 10 400 70 600 40 S1000 10 1200 40"/></path></svg>
-
 <section id="how"><div class="wrap two">
- <div class="reveal"><span class="kicker">Watch it work</span><h2 class="chrome">Plan. Act. Verify.</h2>
-  <p class="sub">Every step is logged on screen and available by voice: “what did you just do?” Risky actions stop and wait for you. Try the approval below.</p>
+ <div class="reveal"><div class="sec"><span class="n">02</span><span class="bar"></span><span class="mono">Watch it work</span></div><h2 class="chrome">Plan. Act. Verify.</h2>
+  <p class="sub">Every step is logged on screen and available by voice: “what did you just do?” Risky actions stop and wait for you. Try the approval on the right.</p>
   <p><button class="btn" id="replay">↻ Replay</button></p></div>
- <div class="plate console reveal" aria-live="polite"><div class="bar"><i></i><i></i><i></i></div><div id="con"></div>
-  <div class="appr" id="appr"><b>APPROVAL NEEDED</b><div>applescript · Mail · send message “Q4 expense report”</div><div class="row"><button class="btn sm chromebtn" id="ap-y">Approve</button><button class="btn sm" id="ap-n">Refuse</button></div></div></div>
+ <div class="glass console reveal" aria-live="polite"><div class="bar"><i></i><i></i><i></i></div><div id="con"></div>
+  <div class="appr" id="appr"><b>APPROVAL NEEDED</b><div>applescript · Mail · send message “Q4 expense report”</div><div class="row"><button class="btn sm solid" id="ap-y">Approve</button><button class="btn sm" id="ap-n">Refuse</button></div></div></div>
 </div></section>
 
 <section id="tiers"><div class="wrap">
- <div class="reveal"><span class="kicker">Best method per app</span><h2 class="chrome">Four tiers, fastest first.</h2>
+ <div class="reveal"><div class="sec"><span class="n">03</span><span class="bar"></span><span class="mono">Best method per app</span></div><h2 class="chrome">Four tiers, fastest first.</h2>
  <p class="sub">The agent tries the most reliable route for each step and falls back only when it must. Per-app playbooks remember what worked.</p></div>
  <div class="tiers" id="tierlist">
-  <div class="plate tier"><div class="fill"></div><div class="n">1</div><div><h3>Direct control</h3><small>Scripting, files, Shortcuts. Instant, parallel, most reliable.</small></div><div class="led"></div></div>
-  <div class="plate tier"><div class="fill"></div><div class="n">2</div><div><h3>Background browser</h3><small>A separate invisible browser for web tasks. Your windows stay yours.</small></div><div class="led"></div></div>
-  <div class="plate tier"><div class="fill"></div><div class="n">3</div><div><h3>Accessibility</h3><small>Presses buttons in native apps without grabbing your mouse or focus.</small></div><div class="led"></div></div>
-  <div class="plate tier"><div class="fill"></div><div class="n">4</div><div><h3>Screen clicking</h3><small>Last resort. Always asks first.</small></div><div class="led"></div></div>
+  <div class="glass tier"><div class="fill"></div><div class="n">1</div><div><h3>Direct control</h3><small>Scripting, files, Shortcuts. Instant, parallel, most reliable.</small></div><div class="led"></div></div>
+  <div class="glass tier"><div class="fill"></div><div class="n">2</div><div><h3>Background browser</h3><small>A separate invisible browser for web tasks. Your windows stay yours.</small></div><div class="led"></div></div>
+  <div class="glass tier"><div class="fill"></div><div class="n">3</div><div><h3>Accessibility</h3><small>Presses buttons in native apps without grabbing your mouse or focus.</small></div><div class="led"></div></div>
+  <div class="glass tier"><div class="fill"></div><div class="n">4</div><div><h3>Screen clicking</h3><small>Last resort. Always asks first.</small></div><div class="led"></div></div>
  </div>
 </div></section>
 
 <section id="safety"><div class="wrap">
- <div class="reveal"><span class="kicker">Built to be trusted</span><h2 class="chrome">It asks. It logs. It stops.</h2></div>
+ <div class="reveal"><div class="sec"><span class="n">04</span><span class="bar"></span><span class="mono">Built to be trusted</span></div><h2 class="chrome">It asks. It logs. It stops.</h2></div>
  <div class="grid g3">
-  <div class="plate reveal"><h3>Approvals</h3><p>Send, delete, spend, change settings: it waits for a click on your Mac or phone. No answer in two minutes means no.</p></div>
-  <div class="plate reveal"><h3>One-word stop</h3><p>Say “stop everything” or hit the big button. Every running task halts at once.</p></div>
-  <div class="plate reveal"><h3>Undo</h3><p>File edits are snapshotted first, so you can roll the last one back.</p></div>
-  <div class="plate reveal"><h3>Honest log</h3><p>Every action, with its risk level and result. Ask by voice or open the history.</p></div>
-  <div class="plate reveal"><h3>Cloud ledger</h3><p>See exactly what was sent to a cloud model, and how much. Speech is recognized on-device when your Mac supports it.</p></div>
-  <div class="plate reveal"><h3>Yours to inspect</h3><p>Memory, playbooks and logs are plain files in one folder. Look, edit, delete.</p></div>
+  <div class="glass reveal"><h3>Approvals</h3><p>Send, delete, spend, change settings: it waits for a click on your Mac or phone. No answer in two minutes means no.</p></div>
+  <div class="glass reveal"><h3>One-word stop</h3><p>Say “stop everything” or hit the big button. Every running task halts at once.</p></div>
+  <div class="glass reveal"><h3>Undo</h3><p>File edits are snapshotted first, so you can roll the last one back.</p></div>
+  <div class="glass reveal"><h3>Honest log</h3><p>Every action, with its risk level and result. Ask by voice or open the history.</p></div>
+  <div class="glass reveal"><h3>Cloud ledger</h3><p>See exactly what was sent to a cloud model, and how much. Speech is recognized on-device when your Mac supports it.</p></div>
+  <div class="glass reveal"><h3>Yours to inspect</h3><p>Memory, playbooks and logs are plain files in one folder. Look, edit, delete.</p></div>
  </div>
 </div></section>
 
 <section id="phone"><div class="wrap two">
- <div class="phone reveal"><div class="screen"><div class="hd"><canvas id="phone-orb"></canvas><b>VoiceAgent</b></div>
+ <div class="phone reveal"><div class="screen"><div class="hd"><img src="assets/icon.png" alt=""><b>VoiceAgent</b></div>
   <div class="mini"><b>✓ Budget from CSV</b>Total 1,690 written and verified.</div>
   <div class="mini"><b>… Inbox summary</b>Reading Mail in the background</div>
-  <div class="mini red"><b style="color:#ff6b63">APPROVAL NEEDED</b>Send “Q4 expense report” to Finance?<div style="display:flex;gap:8px;margin-top:8px"><span class="btn sm chromebtn" style="padding:5px 12px">Approve</span><span class="btn sm" style="padding:5px 12px">Refuse</span></div></div></div></div>
- <div class="reveal"><span class="kicker">Dashboard</span><h2 class="chrome">Your Mac, from your pocket.</h2>
+  <div class="mini red"><b style="color:#ff6b63">APPROVAL NEEDED</b>Send “Q4 expense report” to Finance?<div style="display:flex;gap:8px;margin-top:8px"><span class="btn sm solid" style="padding:5px 12px">Approve</span><span class="btn sm" style="padding:5px 12px">Refuse</span></div></div></div></div>
+ <div class="reveal"><div class="sec"><span class="n">05</span><span class="bar"></span><span class="mono">Dashboard</span></div><h2 class="chrome">Your Mac,<br>from your pocket.</h2>
   <p class="sub">Scan a code, and the same live view opens on your phone: running tasks, approvals, history, memory, and the big Stop button. Local network only unless you choose otherwise, and every call needs a private token.</p>
   <p class="sub">Give family members their own limited link: shared lists, nothing else, and they can never approve anything.</p></div>
 </div></section>
 
-<section id="faq"><div class="wrap"><div class="reveal"><span class="kicker">Straight answers</span><h2 class="chrome">Questions</h2>
+<section id="faq"><div class="wrap"><div class="reveal"><div class="sec"><span class="n">06</span><span class="bar"></span><span class="mono">Straight answers</span></div><h2 class="chrome">Questions</h2>
  <details><summary>Does my data go to the cloud?</summary><p>Reasoning uses Claude, through your own Claude account or an API key, so the text of a task and what it reads goes there. Nothing else does, and a ledger shows exactly what was sent. Speech is recognized on your Mac when supported.</p></details>
  <details><summary>How reliable is it?</summary><p>Honest answer: computer-control agents still fail on some tasks. That is why it verifies every result, asks before risky steps, and tracks a pass rate per workflow. A workflow counts as supported only at 8 successful runs out of 10.</p></details>
  <details><summary>Which apps work?</summary><p>Mail, Calendar, Finder, Notes, Numbers and Safari are tested. Anything with scripting or accessibility support can work, and the web runs in a background browser.</p></details>
@@ -83,6 +107,6 @@
  <details><summary>What does it cost?</summary><p>Pricing is not set yet.</p></details>
 </div></div></section>
 
-<footer><div class="wrap" style="display:flex;gap:20px;flex-wrap:wrap;align-items:center"><img src="assets/icon.png" alt="" width="44" height="44"><span style="flex:1">VoiceAgent · built for macOS</span><a class="btn sm chromebtn" href="https://github.com/agrasthnaman/voiceagent-site/releases/latest">Download</a></div></footer>
-<script src="assets/orb.js"></script><script src="app.js"></script>
+<footer><div class="wrap" style="display:flex;gap:20px;flex-wrap:wrap;align-items:center"><img src="assets/icon.png" alt="" width="44" height="44" style="border-radius:11px"><span style="flex:1" class="mono">VoiceAgent · built for macOS</span><a class="btn sm solid" href="https://github.com/agrasthnaman/voiceagent-site/releases/latest">Download</a></div></footer>
+<script src="assets/face.js"></script><script src="assets/fluid.js"></script><script src="app.js"></script>
 </body></html>
