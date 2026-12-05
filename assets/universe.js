@@ -21,29 +21,23 @@ function studioEnv(renderer) {
   return new THREE.PMREMGenerator(renderer).fromScene(s, 0.02).texture;
 }
 
-function chrome(U, normalMap) {
-  const mat = new THREE.MeshPhysicalMaterial({ color: 0xeef1f6, metalness: 1, roughness: 0.05, envMapIntensity: 1.35 });
+function chrome(U, normalMap, rough) {
+  const mat = new THREE.MeshPhysicalMaterial({ color: 0xeef1f6, metalness: 1, roughness: rough ?? 0.05, envMapIntensity: 1.35, clearcoat: rough ? 1 : 0, clearcoatRoughness: 0.04 });
   if (normalMap) { mat.normalMap = normalMap; mat.normalScale.set(.35, -.35); }
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
     sh.fragmentShader = 'uniform float uT; uniform float uCy; uniform float uH; uniform float uBoot; varying vec3 vObj;\nfloat ring(float y,float c,float w){return 1.-smoothstep(w*.35,w,abs(y-c));}\n' + sh.fragmentShader.replace('#include <dithering_fragment>', `#include <dithering_fragment>
       if (uCy > 1.5) {
-        vec3 o = vObj / uH; float w = .0028; float s = 0.; vec3 c = gl_FragColor.rgb;
-        float fr = step(-.06, o.z);
+        vec3 o = vObj / uH; float w = .0022; float s = 0.; vec3 c = gl_FragColor.rgb;
         s = max(s, 1. - smoothstep(w * .3, w, abs(o.y - .45 * o.z - .757)));                       // skull cap
-        s = max(s, (1. - smoothstep(w * .3, w, abs(abs(o.x) - .192))) * step(.5, o.y) * step(o.y, .80) * fr * step(.02, o.z));  // face plate edges
-        s = max(s, (1. - smoothstep(w * .3, w, abs(o.y + .2 * o.z - .5))) * step(-.02, o.z) * step(abs(o.x), .2));             // jaw line
-        s = max(s, 1. - smoothstep(w * .3, w, abs(o.y - .31))); s = max(s, 1. - smoothstep(w * .3, w, abs(o.y - .345)));     // neck rings
-        s = max(s, (1. - smoothstep(w * .3, w, abs(o.y - .20))) * step(abs(o.x), .17));
-        float ear = abs(length(vec2(o.y - .60, o.z + .03)) - .045); s = max(s, (1. - smoothstep(w * .3, w, ear)) * step(.24, abs(o.x)));
-        s = max(s, (1. - smoothstep(.001, .0028, abs(o.x))) * step(o.y, .2) * step(.08, o.z));                               // sternum line
-        c = mix(c, c * .05, s);
-        c += vec3(.8, .9, 1.) * s * pow(.5 + .5 * sin(o.y * 22. - uT * 1.6), 16.) * 1.6 + vec3(.8, .9, 1.) * s * (1. - smoothstep(0., .06, abs(o.y - mix(1.1, .1, uBoot)))) * 2.;
-        vec2 e = vec2(abs(o.x) - .096, o.y - .649); float r = length(e); float front = step(.19, o.z);
-        float iris = (1. - smoothstep(.0115, .0135, r)) * front, pupil = 1. - smoothstep(.004, .0055, r);
-        float ringI = (1. - smoothstep(.0015, .003, abs(r - .0098))) * front;
-        c = mix(c, vec3(.02), iris * .85);
-        float bt = uBoot * (1. - .5 * step(fract(uBoot * 3.7), .5) * step(uBoot, .6)); c += bt * vec3(.55, .78, 1.) * (ringI * 1.5 + iris * (1. - pupil) * .35 * (.75 + .25 * sin(uT * 2.))) ;
+        float ear = abs(length(vec2(o.y - .60, o.z + .03)) - .04); s = max(s, (1. - smoothstep(w * .3, w, ear)) * step(.24, abs(o.x)));
+        s = max(s, (1. - smoothstep(w * .3, w, abs(o.y - .31))) * .8);
+        vec3 vd = normalize(vViewPosition); float ndv = clamp(dot(normal, vd), 0., 1.);
+        c = mix(c, c * .75 + vec3(.12, .125, .14), .26);                                             // satin pearl, softer blacks
+        c += vec3(.78, .86, 1.) * pow(1. - ndv, 3.) * .5;                                          // soft rim light
+        c = mix(c, c * .35, s * .8);
+        c += vec3(.85, .92, 1.) * s * (1. - smoothstep(0., .07, abs(o.y - mix(1.1, .1, uBoot)))) * 1.5;
+        c += vec3(.85, .92, 1.) * s * pow(.5 + .5 * sin(o.y * 18. - uT * 1.2), 18.) * .9;
         gl_FragColor.rgb = c;
       } else if (uCy > 0.) {
         vec3 o = vObj / uH; float w = .0055; float s = 0.;
@@ -144,7 +138,7 @@ export async function universe(canvas, opts = {}) {
     const sz = new THREE.Vector3(); geo.boundingBox.getSize(sz); const k = f.height / sz.y; geo.scale(k, k, k);
     const Uf = { uT: { value: 0 }, uDrop: { value: new THREE.Vector3(0, 0, 999) }, uDT: { value: 99 }, uCy: { value: f.cyber === 'face' ? 2 : f.cyber ? 1 : 0 }, uBoot: { value: 0 }, uH: { value: f.height / 2 } };
     const nm = f.normal ? await new THREE.TextureLoader().loadAsync(f.normal).then(t => (t.flipY = false, t)) : null;
-    const m = new THREE.Mesh(geo, chrome(Uf, nm)); m.position.set(...f.pos); m.rotation.y = f.rotY || 0;
+    const m = new THREE.Mesh(geo, chrome(Uf, nm, f.rough)); m.position.set(...f.pos); m.rotation.y = f.rotY || 0;
     m.userData = { U: Uf, base: [...f.pos], rotY: f.rotY || 0, spin: f.spin || 0, phase: Math.random() * 6, look: !!f.look };
     scene.add(m); figs.push(m); byIdx[idx] = m;
     if (f.mirror) { const mm = m.material.clone(); mm.side = THREE.DoubleSide; mm.onBeforeCompile = m.material.onBeforeCompile;
